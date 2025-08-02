@@ -1,54 +1,34 @@
-# RAG with Gemini Example
+# RAG with Gemini
 
-A basic Retrieval-Augmented Generation (RAG) implementation using Google's Gemini API.
+Basic RAG implementation using Google's Gemini API and ChromaDB.
 
-## Setup
+## Quick Start
 
-1. **Install uv** (if not already installed):
+1. **Install dependencies**:
    ```bash
-   # On Windows
-   powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
-   
-   # Or via pip
-   pip install uv
-   ```
-
-2. **Create virtual environment and install dependencies**:
-   ```bash
-   uv venv
    uv pip install -e .
    ```
 
-3. **Activate virtual environment**:
+2. **Add your Gemini API key** to `.env`:
+   ```
+   GEMINI_API_KEY=your_api_key_here
+   ```
+   Get your key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+
+3. **Run**:
    ```bash
-   # On Windows
-   .venv\Scripts\activate
+   uv run rag_gemini_example/rag_example.py
    ```
 
-4. **Set up your Gemini API key**:
-   - Get an API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
-   - Update the `.env` file with your key:
-     ```
-     GEMINI_API_KEY=your_actual_api_key_here
-     ```
+Ask questions about Python, ML, or RAG. Type 'quit' to exit.
 
-5. **Run the example**:
-   ```bash
-   python rag_example.py
-   ```
+## QA-Aware Embeddings
 
-## How it works
+This project uses `multi-qa-MiniLM-L6-cos-v1`, a specialized embedding model for question-answering:
 
-- **Vector Database**: ChromaDB stores document embeddings
-- **Embeddings**: SentenceTransformers converts text to vectors
-- **LLM**: Gemini Pro generates contextual responses
-- **Retrieval**: Finds relevant documents using cosine similarity
+**Why QA-aware embeddings?**
+- **Better question-document matching**: Trained on question-answer pairs to understand the semantic relationship between queries and relevant passages
+- **Improved retrieval accuracy**: More precise at finding documents that actually answer your question vs general similarity
+- **Optimized for RAG**: Designed specifically for retrieval tasks rather than general sentence similarity
 
-## Usage
-
-The system comes with sample documents about programming and AI. Ask questions like:
-- "What is Python?"
-- "Tell me about machine learning"
-- "How does RAG work?"
-
-Type 'quit' to exit the interactive session.
+**vs General embeddings**: Standard models like `all-MiniLM-L6-v2` are good for general text similarity but may miss the nuanced relationship between questions and their answers.
