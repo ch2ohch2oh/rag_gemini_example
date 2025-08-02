@@ -14,8 +14,8 @@ class SimpleRAG:
         genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
         self.model = genai.GenerativeModel("gemini-1.5-flash")
 
-        # Initialize embedding model
-        self.embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+        # Initialize QA-aware embedding model
+        self.embedding_model = SentenceTransformer("multi-qa-MiniLM-L6-cos-v1")
 
         # Initialize ChromaDB
         self.client = chromadb.Client()
@@ -91,7 +91,7 @@ def main():
     print("RAG System Ready! Ask questions (type 'quit' to exit)")
     while True:
         query = input("\nYour question: ")
-        if query.lower() == "quit":
+        if query.lower() in ["quit", "q"]:
             break
 
         response = rag.generate_response(query)
