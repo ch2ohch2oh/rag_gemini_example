@@ -22,6 +22,7 @@ Basic RAG implementation using Google's Gemini API and ChromaDB.
 
 Ask questions about Python, ML, or RAG. Type 'quit' to exit.
 
+
 ## QA-Aware Embeddings
 
 This project uses `multi-qa-MiniLM-L6-cos-v1`, a specialized embedding model for question-answering:
@@ -32,3 +33,16 @@ This project uses `multi-qa-MiniLM-L6-cos-v1`, a specialized embedding model for
 - **Optimized for RAG**: Designed specifically for retrieval tasks rather than general sentence similarity
 
 **vs General embeddings**: Standard models like `all-MiniLM-L6-v2` are good for general text similarity but may miss the nuanced relationship between questions and their answers.
+
+
+## RAG Challanges
+
+| Challenge Area      | Problem Example                           | Typical Mitigation                     |
+| ------------------- | ----------------------------------------- | -------------------------------------- |
+| Embedding quality   | Wrong docs retrieved                      | Fine-tune or use domain-specific model |
+| Chunking            | Context cut off mid-sentence              | Overlap, sentence-aware splitting      |
+| Retrieval relevance | Top-k results irrelevant                  | Hybrid search, query rewriting         |
+| Context limits      | Not all documents fit prompt              | Ranking, filtering                     |
+| Output fidelity     | LLM hallucinates despite retrieved facts  | Prompt design, faithfulness filters    |
+| Evaluation          | No clear win over baseline LLM            | Human eval + task-specific metrics     |
+| Scaling/cost        | RAG takes 5x longer than vanilla LLM call | Caching, async batching, pruning steps |
