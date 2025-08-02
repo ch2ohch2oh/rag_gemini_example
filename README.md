@@ -46,3 +46,38 @@ This project uses `multi-qa-MiniLM-L6-cos-v1`, a specialized embedding model for
 | Output fidelity     | LLM hallucinates despite retrieved facts  | Prompt design, faithfulness filters    |
 | Evaluation          | No clear win over baseline LLM            | Human eval + task-specific metrics     |
 | Scaling/cost        | RAG takes 5x longer than vanilla LLM call | Caching, async batching, pruning steps |
+
+
+## Demo Run
+
+```txt
+(rag_example) PS C:\Users\Dazhi Wang\rag\rag_gemini_example> uv run rag_gemini_example/rag_example.py
+============================================================
+🚀 RAG with Gemini - Interactive Demo
+============================================================
+🚀 Initializing RAG system...
+✅ RAG system ready!
+C:\Users\Dazhi Wang\rag\rag_gemini_example\.venv\Lib\site-packages\torch\nn\modules\module.py:1762: FutureWarning: `encoder_attention_mask` is deprecated and will be removed in version 4.55.0 for `BertSdpaSelfAttention.forward`.
+  return forward_call(*args, **kwargs)
+📝 Added 5 documents to knowledge base
+
+============================================================
+💬 RAG System Ready! Ask questions (type 'quit' or 'q' to exit)
+============================================================
+
+🤔 Your question: what is machine learning
+
+----------------------------------------
+🔍 Found 3 relevant documents
+📄 Retrieved documents:
+   1. Machine learning is a subset of artificial intelligence that enables computers t...
+   2. Python is a high-level programming language known for its simplicity and readabi...
+   3. ChromaDB is an open-source embedding database that makes it easy to build AI app...
+🤖 Generating response...
+----------------------------------------
+🎯 Answer: Machine learning is a subset of artificial intelligence that enables computers to learn without explicit programming.
+
+----------------------------------------
+
+🤔 Your question:
+```
